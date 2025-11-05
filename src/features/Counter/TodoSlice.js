@@ -20,12 +20,15 @@ export const todoSlice = createSlice({
       console.log("State Todos");
 
       state.todos = state.todos.filter((todo, index) => {
-        return action.payload !== index;
+        return action.payload !== index;       
       });
+    },
+    deleteTodoAll: (state) => {
+    state.todos = []
     },
   },
 });
 
-export const { addTodo, deleteTodo } = todoSlice.actions;
+export const { addTodo, deleteTodo,deleteTodoAll } = todoSlice.actions;
 
 export default todoSlice.reducer;
